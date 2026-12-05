@@ -45,3 +45,30 @@ void showRelated(Graph& g, int start)
 	}
 }
 
+// helper for DFS
+void dfsHelper(Graph& g, int u, bool visited[])
+{
+	visited[u] = true;
+	GraphEdge* temp = g.adj[u];
+	while (temp != nullptr)
+	{
+		if (!visited[temp->to])
+		{
+			cout << "  ";
+			printShort(all[temp->to]);
+			dfsHelper(g, temp->to, visited);
+		}
+		temp = temp->next;
+	}
+}
+
+// DFS: prints the same group of related articles, going deep first
+void dfs(Graph& g, int start)
+{
+	bool visited[MAX];
+	for (int i = 0; i < MAX; i++)
+	{
+		visited[i] = false;
+	}
+	dfsHelper(g, start, visited);
+}
