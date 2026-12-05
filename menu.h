@@ -58,3 +58,58 @@ void showMenu()
 	cout << "0. Exit" << endl;
 	cout << "===============================" << endl;
 }
+
+
+// option 2: search by id in the hash table
+void searchById()
+{
+	int id = readInt("Enter article ID: ");
+	Article* a = articleTable.searchArticle(id);
+	if (a == nullptr)
+	{
+		cout << "No article found with ID " << id << endl;
+		return;
+	}
+	printArticle(a);
+}
+
+// option 3: show everything from the hash table
+void showAllArticles()
+{
+	articleTable.displayAll();
+}
+
+// option 4: in-order traversal of the BST
+void showSortedArticles()
+{
+	cout << "Articles from lowest to highest score:" << endl;
+	scoreTree.inorder();
+}
+
+// option 5: BFS from the chosen article
+void showRelatedStories()
+{
+	int id = readInt("Enter article ID: ");
+	Article* a = articleTable.searchArticle(id);
+	if (a == nullptr)
+	{
+		cout << "No article found with ID " << id << endl;
+		return;
+	}
+	cout << "Related stories of: " << a->title << endl;
+	showRelated(articleGraph, a->index);
+}
+
+// option 6: top 3 from the min-heap
+void showTop3()
+{
+	cout << "Top 3 most suspicious articles:" << endl;
+	suspiciousHeap.showSuspicious(3);
+}
+
+// option 7: flagged linked list
+void showFlaggedArticles()
+{
+	cout << "Flagged articles:" << endl;
+	flaggedList.showFlagged();
+}
