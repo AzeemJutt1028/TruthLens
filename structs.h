@@ -66,4 +66,56 @@ public:
 		this->keywords = nullptr;
 	}
 };
+class HashNode
+{
+public:
+	Article* data;
+	HashNode* next;
+	HashNode(Article* data)
+	{
+		this->data = data;
+		this->next = nullptr;
+	}
+};
 
+class BSTNode
+{
+public:
+	Article* data;
+	BSTNode* left;
+	BSTNode* right;
+	BSTNode(Article* data)
+	{
+		this->data = data;
+		this->left = nullptr;
+		this->right = nullptr;
+	}
+};
+
+class GraphEdge
+{
+public:
+	int to;
+	GraphEdge* next;
+	GraphEdge(int to)
+	{
+		this->to = to;
+		this->next = nullptr;
+	}
+};
+
+class FlaggedNode
+{
+public:
+	Article* data;
+	FlaggedNode* next;
+	FlaggedNode(Article* data)
+	{
+		this->data = data;
+		this->next = nullptr;
+	}
+};
+
+// every article is stored here once, position in this array = graph index
+Article* all[MAX];
+int total = 0;
