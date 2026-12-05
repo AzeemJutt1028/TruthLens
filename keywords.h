@@ -60,3 +60,55 @@ void printKeywords(Article* a)
 	}
 }
 
+// returns how many keywords two articles share
+int countCommon(Article* a, Article* b)
+{
+	int count = 0;
+	for (KeywordNode* x = a->keywords; x != nullptr; x = x->next)
+	{
+		for (KeywordNode* y = b->keywords; y != nullptr; y = y->next)
+		{
+			if (x->word == y->word)
+			{
+				count++;
+				break;
+			}
+		}
+	}
+	return count;
+}
+
+// returns the credibility label for a score
+string getResult(int score)
+{
+	if (score < 40)
+	{
+		return "Flagged (misleading)";
+	}
+	if (score < 60)
+	{
+		return "Questionable";
+	}
+	return "Credible";
+}
+
+// prints every detail of one article
+void printArticle(Article* a)
+{
+	cout << "----------------------------------------" << endl;
+	cout << "ID       : " << a->id << endl;
+	cout << "Title    : " << a->title << endl;
+	cout << "Source   : " << a->source << endl;
+	cout << "Author   : " << (a->author == "" ? "none" : a->author) << endl;
+	cout << "Content  : " << a->content << endl;
+	cout << "Keywords : ";
+	printKeywords(a);
+	cout << endl;
+	cout << "Score    : " << a->score << " (" << getResult(a->score) << ")" << endl;
+}
+
+// prints one article on a single line
+void printShort(Article* a)
+{
+	cout << "[ID " << a->id << "] " << a->title << " | " << a->source << " | score " << a->score << endl;
+}
